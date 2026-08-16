@@ -1,0 +1,29 @@
+# ComfyUI extra model roots for the ALARA H3 slim serverless worker.
+# Stock worker-comfyui only mapped checkpoints/clip/.../vae/unet.
+# H3 loaders look in diffusion_models + text_encoders, which were missing.
+#
+# /opt/alara-h3-int8 is a symlink created by start.sh to the resolved
+# Hugging Face cache snapshot of guitarfreak26/alara-h3-int8.
+# The snapshot hash is not known at image build time.
+
+runpod_volume:
+  base_path: /runpod-volume
+  checkpoints: models/checkpoints/
+  clip: models/clip/
+  clip_vision: models/clip_vision/
+  configs: models/configs/
+  controlnet: models/controlnet/
+  diffusion_models: models/diffusion_models/
+  embeddings: models/embeddings/
+  loras: models/loras/
+  text_encoders: models/text_encoders/
+  unet: models/unet/
+  upscale_models: models/upscale_models/
+  vae: models/vae/
+
+alara_h3_int8:
+  base_path: /opt/alara-h3-int8
+  diffusion_models: diffusion_models/
+  text_encoders: text_encoders/
+  vae: vae/
+  loras: loras/
